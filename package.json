@@ -1,0 +1,10 @@
+{
+  "name": "finora-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix my-app run dev",
+    "build": "npm --prefix my-app run build",
+    "preview": "npm --prefix my-app run preview"
+  }
+}

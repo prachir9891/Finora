@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #040E29;
+  --color-navy-900: #081B4B;
+  --color-navy-800: #0F2B6B;
+  --color-navy-700: #1A3E8C;
+
+  --color-cobalt-700: #003D99;
+  --color-cobalt-600: #0052CC;
+  --color-cobalt-500: #006EFF;
+  --color-cobalt-400: #338FFF;
+  --color-cobalt-100: #E8F2FF;
+  --color-cobalt-50: #F3F8FF;
+
+  --color-amber-600: #E65C14;
+  --color-amber-500: #FF8F1F;
+  --color-amber-400: #FFB347;
+  --color-amber-100: #FFF3E2;
+
+  --color-canvas: #FAFBFD;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F3F6FB;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #081B4B;
+    background-color: #FAFBFD;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAFBFD;
+    color: #081B4B;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.hero-headline {
+  font-size: clamp(2.15rem, 4.9vw + 0.85rem, 4.85rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.finora-mesh-light {
+  background-color: #FAFBFD;
+  background-image:
+    radial-gradient(at 14% 12%, rgba(0, 110, 255, 0.08) 0px, transparent 48%),
+    radial-gradient(at 86% 18%, rgba(255, 143, 31, 0.09) 0px, transparent 45%),
+    radial-gradient(at 50% 90%, rgba(0, 82, 204, 0.05) 0px, transparent 50%);
+}
+
+.finora-dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(8, 27, 75, 0.06) 1px, transparent 0);
+  background-size: 26px 26px;
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(8, 27, 75, 0.08);
+  box-shadow:
+    0 14px 40px -14px rgba(8, 27, 75, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes floatCounter {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(7px); }
+}
+
+@keyframes finoraShimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  45%, 100% {
+    transform: translateX(180%) skewX(-18deg);
+  }
+}
+
+.finora-shimmer,
+.finora-shimmer-dark {
+  position: relative;
+  overflow: hidden;
+}
+
+.finora-shimmer::before,
+.finora-shimmer-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  pointer-events: none;
+  z-index: 1;
+  transform: translateX(-140%) skewX(-18deg);
+}
+
+.finora-shimmer::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.72) 45%,
+    rgba(0, 110, 255, 0.14) 55%,
+    rgba(255, 143, 31, 0.12) 65%,
+    transparent 100%
+  );
+  animation: finoraShimmerSweep 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.finora-shimmer-dark::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 45%,
+    rgba(255, 179, 71, 0.16) 58%,
+    transparent 100%
+  );
+  animation: finoraShimmerSweep 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.finora-shimmer:hover::before,
+.finora-shimmer-dark:hover::before {
+  animation-duration: 2.2s;
+}
+
+/* 3D Flip Animation for Platform Module Cards */
+.finora-flip-card {
+  perspective: 1200px;
+  min-width: 0;
+}
+
+.finora-flip-inner {
+  display: grid;
+  min-width: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .finora-flip-card:hover .finora-flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.finora-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.finora-flip-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.finora-flip-back {
+  transform: rotateY(180deg);
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-float-counter {
+  animation: floatCounter 7.5s ease-in-out infinite;
+}
+
+:focus-visible {
+  outline: 2px solid #006EFF;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-float-gentle,
+  .animate-float-counter,
+  .finora-shimmer::before,
+  .finora-shimmer-dark::before {
+    animation: none !important;
+  }
+  .finora-flip-inner {
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
